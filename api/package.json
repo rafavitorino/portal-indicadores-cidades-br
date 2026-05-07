@@ -1,0 +1,54 @@
+{
+  "name": "portal-transparencia-api",
+  "version": "1.0.0",
+  "description": "API REST do Portal de Transparência Municipal",
+  "main": "dist/app.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "dev": "tsx watch src/app.ts",
+    "lint": "eslint src/**/*.ts",
+    "test": "jest --runInBand",
+    "test:pbt": "jest --runInBand --testPathPatterns=pbt"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": ["<rootDir>/src"],
+    "testMatch": ["**/*.test.ts"],
+    "moduleFileExtensions": ["ts", "js", "json"],
+    "transform": {
+      "^.+\\.ts$": ["ts-jest", {
+        "tsconfig": {
+          "strict": true,
+          "esModuleInterop": true,
+          "resolveJsonModule": true,
+          "skipLibCheck": true
+        }
+      }]
+    },
+    "testTimeout": 60000
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-async-errors": "^3.1.1",
+    "mysql2": "^3.10.1",
+    "node-cache": "^5.1.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.14.10",
+    "@types/node-cache": "^4.2.5",
+    "@types/supertest": "^7.2.0",
+    "fast-check": "^4.7.0",
+    "jest": "^30.3.0",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.9",
+    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3"
+  }
+}
